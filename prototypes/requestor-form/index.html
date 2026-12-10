@@ -245,6 +245,66 @@
   .tpl-values dd { margin: 0; color: var(--slate-800); font-weight: 500; }
   .group .fields { padding-top: 10px; }
   .gst-note { grid-column: 1 / -1; margin: -4px 0 0; color: var(--slate-500); font-size: 11px; }
+
+  /* GST check: sits under a line item's amounts and says whether its GST can be claimed */
+  .gst-box { margin: 0 16px 16px; padding: 12px; border: 1px solid var(--slate-200); border-radius: var(--radius-sm); background: var(--slate-50); display: flex; flex-direction: column; gap: 10px; }
+  .gst-box p { margin: 0; color: var(--slate-600); line-height: 17px; }
+  .gst-box.quiet { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 6px 8px; padding: 8px 12px; color: var(--slate-600); background: #fff; }
+  .gst-box.quiet svg.i { width: 14px; height: 14px; color: var(--slate-400); }
+  .gst-box.quiet .gst-code { margin-left: auto; }
+  .gst-box.blocked { background: var(--slate-100); border-color: var(--slate-300); }
+  .gst-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; color: var(--slate-800); }
+  .gst-head svg.i { color: var(--slate-600); }
+  .gst-head .gst-code { margin-left: auto; }
+  .gst-code { color: var(--slate-500); font-size: 11px; white-space: nowrap; }
+  .gst-box .gst-source { color: var(--slate-500); font-size: 11px; }
+  .gst-code b { color: var(--slate-800); font-family: var(--mono); }
+  .gst-intro { font-weight: 500; }
+  .gst-verdict { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: var(--radius-sm); line-height: 17px; }
+  .gst-verdict svg.i { margin-top: 1px; }
+  .gst-verdict .ai-tag { margin-left: auto; flex: none; }
+  .gst-verdict.ok { background: var(--green-50); color: var(--green-800); border: 1px solid var(--green-100); }
+  .gst-verdict.warn { background: var(--amber-50); color: var(--amber-900); border: 1px solid var(--amber-200); }
+  .gst-verdict.warn svg.i { color: var(--amber-700); }
+  .gst-verdict.unknown { background: #fff; color: var(--slate-600); border: 1px solid var(--slate-200); }
+  .gst-claim { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+  .gst-claim input, .gst-check input { width: 16px; height: 16px; margin: 0; flex: none; accent-color: var(--action); }
+  .gst-claim input { margin-top: 1px; }
+  .gst-claim b { color: var(--slate-800); font-size: 13px; }
+  .gst-claim small { display: block; margin-top: 2px; color: var(--slate-500); font-size: 11px; line-height: 15px; }
+  .gst-confirm { padding: 10px 12px; background: #fff; border: 1px solid var(--slate-200); border-left: 3px solid var(--amber-500); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 6px; }
+  .gst-confirm[data-invalid] { border-color: var(--red-600); border-left-color: var(--red-600); }
+  .gst-confirm p { font-weight: 600; color: var(--slate-700); }
+  .gst-confirm ul { margin: 0; padding-left: 18px; color: var(--slate-700); line-height: 18px; }
+  .gst-check { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--slate-800); cursor: pointer; padding-top: 2px; }
+  .gst-sgd { max-width: 280px; grid-template-rows: auto auto auto auto; }
+  .f-help { color: var(--slate-500); font-size: 11px; line-height: 15px; }
+  .gst-warnings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .gst-warnings li { display: flex; align-items: flex-start; gap: 6px; color: var(--amber-900); line-height: 17px; }
+  .gst-warnings svg.i { width: 14px; height: 14px; margin-top: 1px; color: var(--amber-700); }
+  .gst-foot { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding-top: 8px; border-top: 1px solid var(--slate-200); }
+  .gst-more summary { cursor: pointer; color: var(--teal-600); font-weight: 600; font-size: 11px; }
+  .gst-more summary:hover { text-decoration: underline; }
+  .gst-more ul { margin: 6px 0 4px; padding-left: 18px; color: var(--slate-700); font-size: 11px; line-height: 17px; }
+  .gst-more p { font-size: 11px; color: var(--slate-500); }
+  .gst-more[open] { flex-basis: 100%; }
+  /* Review: what happens to the GST on this line */
+  .rv-gst { display: flex; align-items: flex-start; gap: 6px; padding: 8px 10px; border-radius: 4px; font-size: 11px; line-height: 16px; border: 1px solid var(--slate-200); background: #fff; color: var(--slate-600); }
+  .rv-gst svg.i { width: 14px; height: 14px; flex: none; margin-top: 1px; }
+  .rv-gst.ok { background: var(--green-50); border-color: var(--green-100); color: var(--green-800); }
+  .rv-gst.warn { background: var(--amber-50); border-color: var(--amber-200); color: var(--amber-900); }
+  .rv-gst.blocked { background: var(--slate-100); border-color: var(--slate-300); color: var(--slate-700); }
+
+  /* Prototype-only control: loads a GST scenario. Dashed so it reads as not part of the product. */
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .proto-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px dashed var(--purple-800); background: var(--purple-100); color: var(--purple-800); font-weight: 600; border-radius: 4px; padding: 6px 12px; }
+  .proto-btn:hover { border-style: solid; }
+  .scenario-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow-y: auto; }
+  .scenario { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; background: #fff; border: 1px solid var(--slate-200); border-radius: 4px; }
+  .scenario:hover { border-color: var(--teal-500); background: var(--teal-50); }
+  .scenario b { color: var(--slate-900); font-size: 13px; }
+  .scenario span { color: var(--slate-500); font-size: 12px; line-height: 17px; }
+  dialog.wide { width: min(560px, calc(100vw - 32px)); }
   .add-item { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; border: 1px dashed var(--teal-500); background: var(--teal-50); color: var(--teal-700); font-weight: 600; border-radius: var(--radius-sm); padding: 8px 14px; }
   .add-item:hover { background: var(--teal-100); }
 
@@ -487,6 +547,9 @@
     <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></symbol>
     <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5"/><path d="M20 4v4.5h-4.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
   </defs>
 </svg>
 
@@ -540,7 +603,11 @@
   <!-- ===== Main ===== -->
   <div class="main">
     <header class="page-head">
-      <h1>New claim request</h1>
+      <div class="head-row">
+        <h1>New claim request</h1>
+        <!-- Prototype only: fills the form with a GST case to walk through -->
+        <button type="button" class="proto-btn" id="scenarioBtn" aria-haspopup="dialog"><svg class="i"><use href="#i-flask"/></svg>GST scenarios</button>
+      </div>
       <p id="pageIntro"></p>
       <!-- Stepper: claim details → workflow officers → review -->
       <nav aria-label="Claim steps"><ol class="stepper" id="stepper"></ol></nav>
@@ -626,7 +693,7 @@
       <aside class="side-panel" aria-label="Claim summary">
         <div class="total-banner">
           <div class="big"><span>Total claim amount</span><b id="sumTotal">SGD 0.00</b></div>
-          <div class="split">Amt w/o GST: <code id="sumExcl">SGD 0.00</code><br>Total GST: <code id="sumGst">SGD 0.00</code></div>
+          <div class="split">Amt w/o GST: <code id="sumExcl">SGD 0.00</code><br>Total GST: <code id="sumGst">SGD 0.00</code><br>GST claimed: <code id="sumGstClaim">SGD 0.00</code></div>
         </div>
         <p class="other-cur" id="otherCur" hidden></p>
 
@@ -716,6 +783,17 @@
   </form>
 </dialog>
 
+<dialog id="scenarioDlg" class="wide" aria-labelledby="scenarioTitle">
+  <form method="dialog" class="dlg">
+    <h2 id="scenarioTitle">Load a GST scenario</h2>
+    <p>Replaces the form with a sample claim: receipts attached and line items filled in as AI extraction would. Prototype only; the receipts are mock documents.</p>
+    <ul class="scenario-list" id="scenarioList"></ul>
+    <div class="dlg-actions">
+      <button class="btn-plain" value="cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -726,22 +804,23 @@
    render functions.
    ========================================================= */
 const OPTIONS = {
-  claimType:      ['Marketing Q3 Regional Conference', 'Overseas travel', 'Local transport', 'Staff welfare', 'Training & development'],
+  claimType:      ['Marketing Q3 Regional Conference', 'Overseas travel', 'Local transport', 'Staff welfare', 'Training & development', 'Department cohesion'],
   paymentTerms:   ['[K000] Pay Immediately', '[K030] Pay within 30 days'],
   paymentMethod:  ['[G] IBG (Employee)', '[T] Telegraphic transfer', '[C] Cheque'],
   houseBank:      ['[MMI$] MMI Cash on Hand', '[DBS1] DBS Operating Account'],
   advance:        ['[ADV2501164] Trip to Tokyo', '[ADV2501190] Jakarta roadshow'],
   officers:       ['Dwight Schrute', 'Fenty Wap', 'Biggie Smalls', 'Grayson Chong', 'Alison Tan'],
   proxyGroup:     ['Coolio & the gang', 'Finance proxies'],
-  categories:     ['Airfare', 'Accommodation', 'Meals', 'Ground transport', 'Conference fees', 'Other'],
+  categories:     ['Airfare', 'Accommodation', 'Meals', 'Ground transport', 'Conference fees', 'Venue hire', 'Office supplies', 'Printing', 'Software', 'Medical', 'Team activity', 'Other'],
   agencies:       ['Carrot HQ', 'Carrot Overseas', 'Overt'],
   assignments:    ['ASG-2207 Tokyo roadshow', 'ASG-2210 Q3 conference', 'ASG-3001 Internal training'],
   ios:            ['IO-500311 Marketing events', 'IO-500318 Overseas travel', 'IO-500402 Staff development'],
   currencies:     ['SGD', 'USD', 'EUR', 'JPY', 'MYR'],
-  gstRates:       ['P9 (9%)', 'P0 (0%)'],
   fundCentres:    ['TRG/PT(Tech)', 'FC-99 - Operations'],
   costCentres:    ['FPP', '12345 - Marketing'],
-  glAccounts:     ['720100 [AIRFARE-OVERSEAS]', '300-602 [TPT&TRAVELLING-OVERSEAS]', '610200 [MEALS-OVERSEAS]'],
+  glAccounts:     ['720100 [AIRFARE-OVERSEAS]', '300-602 [TPT&TRAVELLING-OVERSEAS]', '610200 [MEALS-OVERSEAS]', '610100 [MEALS-LOCAL]',
+                   '640200 [EVENTS-VENUE]', '630100 [OFFICE-SUPPLIES]', '630300 [PRINTING]', '620400 [IT-SUBSCRIPTIONS]',
+                   '612100 [STAFF-MEDICAL]', '612300 [CLUB-SUBSCRIPTIONS]', '614000 [STAFF-COHESION]'],
   aor:            ['AOR-CONF2', 'AOR-OPS1'],
 };
 
@@ -751,11 +830,14 @@ const OPTIONS = {
    All values are placeholders, mostly from the AI checker's mock claim. */
 const EXTRACTS = [
   { category: 'Airfare', description: 'Return economy airfare, Singapore to Tokyo (SQ638)', currency: 'SGD',
-    amount: '450.00', gst: '40.50', taxCode: 'P9 (9%)', invNo: 'SQ638-ETKT-0021', invDate: '2025-09-28' },
+    amount: '450.00', gst: '40.50', invNo: 'SQ638-ETKT-0021', invDate: '2025-09-28',
+    docCheck: { found: ['supplier', 'supplierAddr', 'gstReg', 'date', 'invNo', 'desc', 'incl', 'statement'], invoiceGst: '40.50' } },
   { category: 'Accommodation', description: 'Hôtel 34B Astotel, Paris: 2 rooms x 3 nights, Double Room with Breakfast', currency: 'EUR',
-    amount: '1,130.00', invNo: 'INV-34B-20260721-0156', invDate: '2026-07-21' },
+    amount: '1,130.00', invNo: 'INV-34B-20260721-0156', invDate: '2026-07-21',
+    docCheck: { found: ['supplier', 'supplierAddr', 'date', 'invNo', 'desc', 'incl'] } },
   { category: 'Meals', description: 'Team dinner during the regional conference', currency: 'SGD',
-    amount: '186.00', gst: '16.74', taxCode: 'P9 (9%)', invNo: 'R-55102', invDate: '2025-10-02' },
+    amount: '186.00', gst: '16.74', invNo: 'R-55102', invDate: '2025-10-02',
+    docCheck: { found: ['supplier', 'supplierAddr', 'date', 'invNo', 'desc', 'incl'], invoiceGst: '16.74' } },
 ];
 const EXTRACT_DELAY = 1400; // ms the mock "reading document" state shows for
 
@@ -790,8 +872,8 @@ const ITEM_GROUPS = [
   { title: 'Amount', fields: [
     { key: 'currency', label: 'Currency', type: 'select', options: 'currencies', noBlank: true },
     { key: 'amount',   label: it => isSGD(it) ? 'Amount excl. GST' : 'Amount', type: 'money', err: 'Enter the amount, e.g. 450.00.' },
-    { key: 'gst',      label: 'GST',      type: 'money', show: isSGD, err: 'Enter the GST amount. If there’s no GST, enter 0.00.' },
-    { key: 'taxCode',  label: 'GST rate', type: 'select', options: 'gstRates', show: isSGD, err: 'Choose a GST rate.' },
+    { key: 'gst',      label: 'GST (as on receipt)', type: 'money', show: isSGD, err: 'Enter the GST amount on the receipt. If there’s no GST, enter 0.00.' },
+    // No GST rate field: the tax code is worked out from the GST check under these fields (see gstState)
   ]},
   { title: 'Receipt', fields: [
     { key: 'invNo',      label: 'Invoice/receipt number', type: 'text', placeholder: 'e.g. SQ638-ETKT-0021', err: 'Enter the number on the invoice or receipt.' },
@@ -822,13 +904,160 @@ const TEMPLATES = [
   { name: 'Overseas accommodation', values: { fund: 'TRG/PT(Tech)', cost: 'FPP', gl: '300-602 [TPT&TRAVELLING-OVERSEAS]', aor: 'AOR-CONF2', io: 'IO-500318 Overseas travel' } },
 ];
 
+/* ---------- GST guidance (design exploration) ----------
+   A receipt showing GST doesn't mean the GST can be claimed. Each line item answers three
+   questions: can this expense claim GST (Finance rules), is the receipt a valid tax invoice
+   (AI check, or the requestor confirms), and is the GST amount right. The tax code is worked
+   out from the answers; the requestor never picks a code. Rules below are placeholders based
+   on Finance's tax invoice criteria and IRAS's disallowed expenses; confirm them with Finance. */
+const TAX_CODES = {
+  claim:        { code: 'P4 (9%)', text: 'GST claimed' },
+  notClaimable: { code: 'N4 (9%)', text: 'GST paid, not claimed' },
+  none:         { code: 'P0 (0%)', text: 'No GST' },
+};
+const GST_RATES = [0.09, 0.08, 0.07];   // older invoices may still show 8% or 7%
+const SIMPLIFIED_LIMIT = 1000;          // simplified tax invoices are allowed up to SGD 1,000 incl. GST
+// Expenses that can never claim GST, even with a valid tax invoice. Matched on the claim type
+// (claim level) or the line's GL account, until sub claim types exist. Value = how the message names it.
+const GST_BLOCKS = {
+  claimType: { 'Department cohesion': 'department cohesion events' },
+  gl: {
+    '612100 [STAFF-MEDICAL]': 'staff medical expenses',
+    '612300 [CLUB-SUBSCRIPTIONS]': 'club subscription fees',
+    '614000 [STAFF-COHESION]': 'department cohesion events',
+  },
+};
+// What a tax invoice must show. `found` in a line's docCheck lists these keys.
+const TI_ITEMS = {
+  label:        '“Tax Invoice” shown prominently',
+  supplier:     'Supplier’s name',
+  supplierAddr: 'Supplier’s address',
+  gstReg:       'Supplier’s GST registration no.',
+  date:         'Date of issue',
+  invNo:        'Invoice number',
+  customer:     'Your organisation’s name and address',
+  desc:         'Description of the goods or services',
+  rate:         'GST rate',
+  excl:         'Total excl. GST',
+  gstAmt:       'GST amount',
+  incl:         'Total incl. GST',
+  statement:    '“Price payable includes GST” or similar',
+  sgd:          'GST amount in SGD',
+};
+const TI_FULL = ['label', 'supplier', 'supplierAddr', 'gstReg', 'date', 'invNo', 'customer', 'desc', 'rate', 'excl', 'gstAmt', 'incl'];
+const TI_SIMPLIFIED = ['supplier', 'supplierAddr', 'gstReg', 'date', 'invNo', 'desc', 'incl', 'statement'];
+// The few details that tell a tax invoice apart from a normal receipt: what the requestor is asked to check
+const TI_KEY_FULL = ['label', 'gstReg', 'customer', 'gstAmt'];
+const TI_KEY_SIMPLIFIED = ['gstReg', 'statement'];
+
+/* GST scenarios: the "GST scenarios" button loads one of these as a filled-in claim, with
+   sample receipts drawn by drawReceipt(). Each line sample is one case. Mock data only. */
+const ORG = ['Carrot HQ', '1 Carrot Way, #05-01, Singapore 119000'];
+const SAMPLE_CODING = { fund: 'TRG/PT(Tech)', cost: '12345 - Marketing', io: 'IO-500402 Staff development' };
+const LINE_SAMPLES = {
+  valid: {
+    file: 'Tax invoice - Harbourfront Events.svg',
+    item: { category: 'Venue hire', description: 'Function room hire for the Q3 town hall', currency: 'SGD',
+      amount: '1,500.00', gst: '135.00', invNo: 'HFE-INV-2611-0042', invDate: '2026-11-18', gl: '640200 [EVENTS-VENUE]' },
+    docCheck: { found: TI_FULL, invoiceGst: '135.00' },
+    receipt: { title: 'TAX INVOICE', supplier: 'Harbourfront Events Pte Ltd', addr: '8 Harbour Walk, #02-10, Singapore 098631',
+      gstReg: '201912345K', invNo: 'HFE-INV-2611-0042', date: '18 Nov 2026', billTo: ORG,
+      lines: [['Function room hire, 1 day (Q3 town hall)', '1,200.00'], ['AV set-up and technician', '300.00']],
+      cur: 'SGD', excl: '1,500.00', rate: 'GST @ 9%', gst: '135.00', total: '1,635.00' },
+  },
+  simplified: {
+    file: 'Receipt - Paper Trail Stationers.svg',
+    item: { category: 'Office supplies', description: 'Stationery for the onboarding kits', currency: 'SGD',
+      amount: '80.00', gst: '7.20', invNo: 'PTS-77120', invDate: '2026-11-20', gl: '630100 [OFFICE-SUPPLIES]' },
+    docCheck: { found: TI_SIMPLIFIED, invoiceGst: '7.20' },
+    receipt: { supplier: 'Paper Trail Stationers Pte Ltd', addr: '23 Bras Basah Road, #01-05, Singapore 189557',
+      gstReg: '200801234M', invNo: 'PTS-77120', date: '20 Nov 2026',
+      lines: [['Notebooks A5 x 20', '50.00'], ['Gel pens, box of 12 x 3', '37.20']],
+      cur: 'SGD', total: '87.20', gstLine: ['GST included', '7.20'], footer: 'Price payable includes GST' },
+  },
+  notTaxInvoice: {
+    file: 'Receipt - Kopi and Co.svg',
+    item: { category: 'Meals', description: 'Team lunch after the Jurong roadshow', currency: 'SGD',
+      amount: '120.00', gst: '10.80', invNo: 'KC-004417', invDate: '2026-11-21', gl: '610100 [MEALS-LOCAL]' },
+    docCheck: { found: ['supplier', 'supplierAddr', 'date', 'invNo', 'desc', 'incl'], invoiceGst: '10.80' },
+    receipt: { supplier: 'Kopi & Co. Cafe', addr: '2 Jurong East Street 21, Singapore 609601',
+      invNo: 'KC-004417', date: '21 Nov 2026',
+      lines: [['Set lunch x 8', '104.00'], ['Iced lemon tea x 8', '16.00']],
+      cur: 'SGD', excl: '120.00', rate: 'GST', gst: '10.80', total: '130.80', footer: 'Thank you, see you again!' },
+  },
+  blocked: {
+    file: 'Tax invoice - Wellness Family Clinic.svg',
+    item: { category: 'Medical', description: 'Flu vaccination for the staff wellness day', currency: 'SGD',
+      amount: '50.00', gst: '4.50', invNo: 'WFC-2611-883', invDate: '2026-11-12', gl: '612100 [STAFF-MEDICAL]' },
+    docCheck: { found: TI_SIMPLIFIED, invoiceGst: '4.50' },
+    receipt: { title: 'TAX INVOICE', supplier: 'Wellness Family Clinic Pte Ltd', addr: '50 Tampines Central 1, #01-22, Singapore 529509',
+      gstReg: '201500987A', invNo: 'WFC-2611-883', date: '12 Nov 2026',
+      lines: [['Influenza vaccination (Southern Hemisphere)', '54.50']],
+      cur: 'SGD', total: '54.50', gstLine: ['GST included', '4.50'], footer: 'Price payable includes GST' },
+  },
+  foreign: {
+    file: 'Invoice - Figtree Software (USD).svg',
+    item: { category: 'Software', description: 'Design tool, annual subscription (1 seat)', currency: 'USD',
+      amount: '240.00', sgdGst: '25.60', invNo: 'FT-2026-118204', invDate: '2026-11-05', gl: '620400 [IT-SUBSCRIPTIONS]' },
+    docCheck: { found: [...TI_FULL, 'sgd'], invoiceSgdGst: '25.60' },
+    receipt: { title: 'TAX INVOICE', supplier: 'Figtree Software Inc.', addr: '500 Market Street, San Francisco, CA 94105, USA',
+      gstReg: 'M90371234X (Singapore OVR)', invNo: 'FT-2026-118204', date: '5 Nov 2026', billTo: ORG,
+      lines: [['Figtree Pro, annual plan, 1 seat', '220.18']],
+      cur: 'USD', excl: '220.18', rate: 'GST @ 9%', gst: '19.82', total: '240.00', sgdNote: 'GST payable in SGD: SGD 25.60 (USD 1 = SGD 1.2916)' },
+  },
+  mismatch: {
+    file: 'Tax invoice - Bold Print.svg',
+    item: { category: 'Printing', description: 'Banners and standees for the careers fair', currency: 'SGD',
+      amount: '300.00', gst: '30.00', invNo: 'BP-58831', invDate: '2026-11-25', gl: '630300 [PRINTING]' },
+    docCheck: { found: TI_SIMPLIFIED, invoiceGst: '27.00' },
+    edited: ['gst'],   // the requestor changed the GST the AI read, to a wrong amount
+    receipt: { title: 'TAX INVOICE', supplier: 'Bold Print Pte Ltd', addr: '9 Kaki Bukit Road 2, #03-14, Singapore 417842',
+      gstReg: '201788811W', invNo: 'BP-58831', date: '25 Nov 2026',
+      lines: [['Roll-up banners x 4', '180.00'], ['Foam standees x 3', '147.00']],
+      cur: 'SGD', total: '327.00', gstLine: ['GST included', '27.00'], footer: 'Price payable includes GST' },
+  },
+  cohesion: {
+    file: 'Tax invoice - Strike Bowl.svg',
+    item: { category: 'Team activity', description: 'Bowling session for the department cohesion', currency: 'SGD',
+      amount: '400.00', gst: '36.00', invNo: 'SB-12093', invDate: '2026-11-28', gl: '640200 [EVENTS-VENUE]' },   // GL alone would allow GST; the claim type blocks it
+    docCheck: { found: TI_SIMPLIFIED, invoiceGst: '36.00' },
+    receipt: { title: 'TAX INVOICE', supplier: 'Strike Bowl Pte Ltd', addr: '3 Temasek Boulevard, #03-301, Singapore 038983',
+      gstReg: '201022456B', invNo: 'SB-12093', date: '28 Nov 2026',
+      lines: [['Lane booking, 2 hours x 4 lanes', '320.00'], ['Shoe rental x 16', '116.00']],
+      cur: 'SGD', total: '436.00', gstLine: ['GST included', '36.00'], footer: 'Price payable includes GST' },
+  },
+};
+const SCENARIOS = [
+  { title: 'All cases in one claim', desc: 'Six line items, one for each case below. Good for a walkthrough.',
+    claimType: 'Training & development', lines: ['valid', 'simplified', 'notTaxInvoice', 'blocked', 'foreign', 'mismatch'] },
+  { title: 'Valid tax invoice (over SGD 1,000)', desc: 'AI finds every detail a full tax invoice needs, so GST is claimed (P4).',
+    claimType: 'Training & development', lines: ['valid'] },
+  { title: 'Simplified tax invoice (SGD 1,000 or less)', desc: 'Fewer details are needed under SGD 1,000. GST is claimed (P4).',
+    claimType: 'Training & development', lines: ['simplified'] },
+  { title: 'Receipt shows GST, but isn’t a tax invoice', desc: 'No GST registration no., so GST isn’t claimed (N4) unless the requestor confirms.',
+    claimType: 'Training & development', lines: ['notTaxInvoice'] },
+  { title: 'GST never claimable: GL account', desc: 'Staff medical. A valid tax invoice, but Finance rules block the claim (N4).',
+    claimType: 'Staff welfare', lines: ['blocked'] },
+  { title: 'GST never claimable: claim type', desc: 'Department cohesion claim type blocks GST on every line (N4).',
+    claimType: 'Department cohesion', lines: ['cohesion'] },
+  { title: 'Foreign currency invoice', desc: 'USD invoice with GST shown in SGD. The SGD amount is what’s claimed.',
+    claimType: 'Training & development', lines: ['foreign'] },
+  { title: 'GST doesn’t match the invoice', desc: 'Requestor typed SGD 30.00; the invoice says SGD 27.00.',
+    claimType: 'Training & development', lines: ['mismatch'] },
+];
+
 // AI extraction toggle. A preference, so it's kept when the form is reset.
 let aiExtract = true;
 
 /* ---------- State ---------- */
 let nextId = 1;
 const blankFrom = fields => Object.fromEntries(fields.map(f => [f.key, '']));
-function newItem() { return { ...blankFrom(ITEM_FIELDS), id: nextId++, currency: 'SGD' }; }
+// GST guidance keys sit outside ITEM_FIELDS: claimGst (ticked = claim the GST), gstConfirm (requestor
+// checked the receipt themselves), sgdGst (GST in SGD on a foreign currency invoice), docCheck (what
+// the AI found on the receipt: { found: [TI_ITEMS keys], invoiceGst, invoiceSgdGst }, or null if not read)
+function newItem() {
+  return { ...blankFrom(ITEM_FIELDS), id: nextId++, currency: 'SGD', claimGst: false, gstConfirm: false, sgdGst: '', docCheck: null };
+}
 function blankState() {
   return {
     basic: blankFrom(BASIC_FIELDS),
@@ -938,7 +1167,8 @@ function matchesList(it, errs) {
 }
 function lineRow(it, i, errs, openAttr) {
   const st = lineStatus(it, errs), total = lineTotal(it);
-  const sub = [it.invNo, fmtDate(it.invDate), it.cost && `CC ${it.cost}`, it.gl && `GL ${it.gl.split(' ')[0]}`].filter(Boolean).join(' · ');
+  const sub = [it.invNo, fmtDate(it.invDate), it.cost && `CC ${it.cost}`, it.gl && `GL ${it.gl.split(' ')[0]}`,
+    it.amount && `Tax code ${gstState(it).tax.code.split(' ')[0]}`].filter(Boolean).join(' · ');
   return `<button type="button" class="line-row" ${openAttr}="${it.id}" aria-expanded="false" aria-label="Line item ${i + 1}: ${esc(it.description || 'no description yet')}, ${st.text}. Show details">
     <span class="num">${i + 1}</span>
     <span class="lr-main">
@@ -1032,8 +1262,9 @@ function openLineHtml(it, i) {
         ${g.templates ? templateHead(g, it, i) : `<h4 class="group-title">${esc(g.title)}</h4>`}
         <div class="fields">
           ${g.fields.filter(f => shown(f, it)).map(f => fieldHtml(f, it[f.key], `i${it.id}-${f.key}`, it)).join('')}
-          ${g.title === 'Amount' && !isSGD(it) ? `<p class="gst-note">GST and the GST rate don’t apply to ${esc(it.currency)} claims. Enter the full amount on the receipt.</p>` : ''}
-        </div></div>`).join('')}
+          ${g.title === 'Amount' && !isSGD(it) ? `<p class="gst-note">Enter the full amount on the invoice, including any GST.</p>` : ''}
+        </div>
+        ${g.title === 'Amount' ? gstPanelHtml(it) : ''}</div>`).join('')}
       ${state.items.length > 1 ? `<div class="line-foot">
         <button type="button" class="btn-plain" data-close-line="${it.id}">Collapse</button>
         ${next ? `<button type="button" class="btn-outline" data-next-line="${next.id}">Next line item (${state.items.indexOf(next) + 1})${ico('chev-right')}</button>` : ''}
@@ -1051,6 +1282,131 @@ function renderItems() {
 }
 function renderStrip(it) {
   $(`#strip-${it.id}`).innerHTML = stripHtml(it, state.items.indexOf(it));
+}
+
+/* ---------- GST guidance ----------
+   gstState() answers the three questions for a line and works out the tax code. */
+const tiList = keys => keys.map(k => TI_ITEMS[k]);
+const lowerFirst = s => s.charAt(0).toLowerCase() + s.slice(1);
+// Which Finance rule stops GST being claimed on this line, if any: { reason, source }
+function gstBlockReason(it) {
+  if (GST_BLOCKS.gl[it.gl]) return { reason: GST_BLOCKS.gl[it.gl], source: `the GL account ${it.gl.split(' ')[0]}` };
+  const ct = state.basic.claimType;
+  if (GST_BLOCKS.claimType[ct]) return { reason: GST_BLOCKS.claimType[ct], source: `the claim type “${ct}”` };
+  return null;
+}
+// Which tax invoice rules apply: foreign currency and over SGD 1,000 need a full tax invoice
+function tiType(it) {
+  if (!isSGD(it)) return { kind: 'full', need: [...TI_FULL, 'sgd'], key: [...TI_KEY_FULL, 'sgd'] };
+  const total = (num(it.amount) || 0) + (num(it.gst) || 0);
+  return total > SIMPLIFIED_LIMIT
+    ? { kind: 'full', need: TI_FULL, key: TI_KEY_FULL }
+    : { kind: 'simplified', need: TI_SIMPLIFIED, key: TI_KEY_SIMPLIFIED };
+}
+function gstState(it) {
+  const foreign = !isSGD(it);
+  const shownGst = foreign ? num(it.sgdGst) || num(it.docCheck?.invoiceSgdGst) || 0 : num(it.gst) || 0;
+  const type = tiType(it);
+  const read = it.docCheck || null;   // only set when extraction read the receipt
+  const missing = read ? type.need.filter(k => !read.found.includes(k)) : null;
+  const docPass = !!read && missing.length === 0;
+  const block = gstBlockReason(it);
+  const s = { foreign, shownGst, type, read, missing, docPass, block, needsConfirm: !docPass, warnings: [] };
+  if (!foreign && !(shownGst > 0)) return { ...s, kind: 'noGst', tax: TAX_CODES.none };
+  if (block) return { ...s, kind: 'blocked', tax: TAX_CODES.notClaimable };
+  if (!it.claimGst) return { ...s, kind: 'notClaimed', tax: foreign && !shownGst ? TAX_CODES.none : TAX_CODES.notClaimable };
+  // Claiming: the amount has to match the tax invoice
+  if (!foreign) {
+    const a = num(it.amount), g = num(it.gst);
+    if (a > 0 && g > 0 && !GST_RATES.some(r => Math.abs(a * r - g) <= 0.02)) {
+      s.warnings.push(`GST is ${(g / a * 100).toFixed(1)}% of the amount, not 9%. Check both amounts against the receipt.`);
+    }
+    const inv = num(read?.invoiceGst);
+    if (inv > 0 && g > 0 && Math.abs(inv - g) > 0.005) {
+      s.warnings.push(`GST entered (SGD ${fmt(g)}) doesn’t match the invoice (SGD ${fmt(inv)}). Claim exactly what the tax invoice shows.`);
+    }
+  } else {
+    const inv = num(read?.invoiceSgdGst), g = num(it.sgdGst);
+    if (inv > 0 && g > 0 && Math.abs(inv - g) > 0.005) {
+      s.warnings.push(`GST entered (SGD ${fmt(g)}) doesn’t match the SGD amount on the invoice (SGD ${fmt(inv)}).`);
+    }
+  }
+  const unconfirmed = s.needsConfirm && !it.gstConfirm;
+  return { ...s, kind: 'claimed', unconfirmed, tax: TAX_CODES.claim };
+}
+// GST being claimed on a line, in SGD (0 if it isn't claimed)
+function gstClaimed(it) {
+  const s = gstState(it);
+  if (s.kind !== 'claimed') return 0;
+  return (s.foreign ? num(it.sgdGst) : num(it.gst)) || 0;
+}
+const taxLabel = it => { const t = gstState(it).tax; return `${t.code} · ${t.text}`; };
+
+function tiDetailsHtml(type) {
+  const name = type.kind === 'full' ? 'tax invoice' : 'simplified tax invoice';
+  return `<details class="gst-more"><summary>What a ${name} must show</summary>
+    <ul>${tiList(type.need).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    <p>${type.kind === 'full'
+      ? (isSGDType(type) ? 'A simplified tax invoice is accepted for purchases of SGD 1,000 or less (incl. GST).' : 'For foreign currency purchases, the GST must be shown in SGD and you claim exactly that SGD amount.')
+      : 'Over SGD 1,000 (incl. GST), you need a full tax invoice.'}</p></details>`;
+}
+const isSGDType = type => !type.need.includes('sgd');
+
+// The GST check under a line item's amounts
+function gstPanelHtml(it) {
+  const s = gstState(it), id = `i${it.id}`;
+  const code = `<span class="gst-code">Tax code <b>${esc(s.tax.code)}</b> · ${esc(s.tax.text)}</span>`;
+  if (s.kind === 'noGst') {
+    return `<div class="gst-box quiet" id="gst-${it.id}">${ico('receipt')}<span>No GST on this receipt.</span>${code}</div>`;
+  }
+  if (s.kind === 'blocked') {
+    return `<div class="gst-box blocked" id="gst-${it.id}">
+      <div class="gst-head">${ico('lock')}<b>GST can’t be claimed on ${esc(s.block.reason)}</b>${code}</div>
+      <p>This applies even with a valid tax invoice. You’re still paid back the full amount, including GST. Finance just can’t claim the GST back.</p>
+      <p class="gst-source">Set by Finance’s rules for ${esc(s.block.source)}.</p>
+    </div>`;
+  }
+  // Can claim: show what the AI found, the choice, and what to check
+  const verdict = !s.read
+    ? `<div class="gst-verdict unknown">${ico('help')}<span><b>We couldn’t check this receipt for tax invoice details.</b> ${aiExtract ? 'Attach the receipt to have it read, or check it yourself.' : 'AI extraction is off, so check it yourself.'}</span></div>`
+    : s.docPass
+      ? `<div class="gst-verdict ok">${ico('check-circle')}<span><b>Tax invoice details found.</b> The receipt shows what a ${s.type.kind === 'full' ? 'tax invoice' : 'simplified tax invoice'} needs to claim GST.</span><span class="ai-tag">${ico('bot')}AI</span></div>`
+      : `<div class="gst-verdict warn">${ico('alert')}<span><b>This receipt may not be a valid tax invoice.</b> Missing: ${esc(tiList(s.missing).map(lowerFirst).join(', '))}. Ask the supplier for a tax invoice, or don’t claim the GST.</span><span class="ai-tag">${ico('bot')}AI</span></div>`;
+  const amountText = s.foreign ? 'GST in SGD' : `GST of SGD ${fmt(s.shownGst)}`;
+  const suggested = state.ai.has(`${id}-claimGst`) ? `<span class="ai-tag" title="Ticked because the receipt has every tax invoice detail. Check it.">${ico('bot')}AI</span>` : '';
+  const claimBox = `<label class="gst-claim" for="${id}-claimGst">
+      <input type="checkbox" id="${id}-claimGst" data-key="claimGst"${it.claimGst ? ' checked' : ''}>
+      <span><b>Claim ${amountText}</b>${suggested}<small>Only if the receipt is a valid tax invoice. If you don’t claim it, you’re still paid back the full amount.</small></span></label>`;
+  const confirm = it.claimGst && s.needsConfirm ? `<div class="gst-confirm" data-field="${id}-gstConfirm">
+      <p>Before you claim GST, check the receipt shows:</p>
+      <ul>${tiList(s.type.key).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <label class="gst-check" for="${id}-gstConfirm"><input type="checkbox" id="${id}-gstConfirm" data-key="gstConfirm" aria-describedby="${id}-gstConfirm-err"${it.gstConfirm ? ' checked' : ''}>
+        The receipt shows all of these</label>
+      <span class="f-error" id="${id}-gstConfirm-err" hidden></span>
+    </div>` : '';
+  const sgdField = s.foreign && it.claimGst ? `<div class="field gst-sgd" data-field="${id}-sgdGst">
+      <label class="f-label" for="${id}-sgdGst">GST in SGD (as shown on the invoice)${state.ai.has(`${id}-sgdGst`) ? `<span class="ai-tag" title="Filled from the attached document. Check it matches.">${ico('bot')}AI</span>` : ''}</label>
+      <div class="affix-wrap"><span class="affix" aria-hidden="true">SGD</span><input class="input" id="${id}-sgdGst" data-key="sgdGst" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${esc(it.sgdGst)}" aria-describedby="${id}-sgdGst-err ${id}-sgdGst-help"></div>
+      <span class="f-help" id="${id}-sgdGst-help">Enter the SGD amount printed on the invoice. Don’t convert it yourself.</span>
+      <span class="f-error" id="${id}-sgdGst-err" hidden></span></div>` : '';
+  const warnings = s.warnings.length ? `<ul class="gst-warnings">${s.warnings.map(w => `<li>${ico('alert')}${esc(w)}</li>`).join('')}</ul>` : '';
+  return `<div class="gst-box" id="gst-${it.id}">
+    ${s.foreign ? `<p class="gst-intro">This is a ${esc(it.currency)} invoice. You can only claim GST if the invoice shows the GST in SGD.</p>` : ''}
+    ${verdict}
+    ${claimBox}
+    ${sgdField}
+    ${confirm}
+    ${warnings}
+    <div class="gst-foot">${code}${tiDetailsHtml(s.type)}</div>
+  </div>`;
+}
+// Redraw one line's GST check, keeping focus on the control you were using
+function renderGstPanel(it) {
+  const box = $(`#gst-${it.id}`);
+  if (!box) return;
+  const focused = document.activeElement?.id;
+  box.outerHTML = gstPanelHtml(it);
+  if (focused && $(`#gst-${it.id}`)?.contains(document.getElementById(focused))) document.getElementById(focused).focus();
 }
 
 /* ---------- Attachments ---------- */
@@ -1130,8 +1486,8 @@ function extract(file, { replacing = false } = {}) {
   setTimeout(() => {
     if (fileById(file.id) !== file || file.run !== run) return;
     const data = { ...EXTRACTS[extractSeq++ % EXTRACTS.length] };
-    // GST and the GST rate only apply to SGD, so a non-SGD receipt clears them
-    if (data.currency !== 'SGD') { data.gst = ''; data.taxCode = ''; }
+    // The GST field is SGD only; a foreign currency invoice's GST is checked in SGD in the GST panel
+    if (data.currency !== 'SGD') data.gst = '';
     let targets = linkedItems(file.id);
     if (!targets.length) {
       let it = state.items.find(isBlankItem);
@@ -1149,6 +1505,7 @@ function extract(file, { replacing = false } = {}) {
         it[f.key] = data[f.key];
         if (data[f.key]) state.ai.add(id); else state.ai.delete(id);
       }
+      applyDocCheck(it, data);
     }
     // The first receipt also fills the claim's invoice number and date, if they're empty
     for (const key of ['invNo', 'invDate']) {
@@ -1166,6 +1523,20 @@ function extract(file, { replacing = false } = {}) {
       ? `Updated ${names} from ${file.name}.${kept ? ` Kept ${kept} field${kept > 1 ? 's' : ''} you'd edited.` : ''}`
       : `Filled ${names} from ${file.name}. Check the details.`);
   }, EXTRACT_DELAY);
+}
+
+// What the AI found on the receipt decides the GST suggestion: claim GST only when every
+// tax invoice detail is there and Finance rules allow it. The requestor can change it.
+function applyDocCheck(it, data) {
+  it.docCheck = data.docCheck || null;
+  it.gstConfirm = false;
+  if (!isSGD(it)) {
+    it.sgdGst = data.sgdGst || it.docCheck?.invoiceSgdGst || '';
+    if (it.sgdGst) state.ai.add(`i${it.id}-sgdGst`);
+  }
+  const s = gstState({ ...it, claimGst: true });
+  it.claimGst = s.kind === 'claimed' && s.docPass;
+  if (it.claimGst) state.ai.add(`i${it.id}-claimGst`); else state.ai.delete(`i${it.id}-claimGst`);
 }
 
 /* ---------- Replace and remove files ---------- */
@@ -1359,7 +1730,18 @@ function validate() {
   if (!state.files.proof.length) push('files-proof', 'Attach at least one proof of purchase, such as a receipt or invoice.');
   else if (state.files.proof.some(f => f.reading)) push('files-proof', 'Still reading your documents. Wait a moment, then check the filled-in line items.');
   BASIC_FIELDS.forEach(f => push(`b-${f.key}`, checkField(f, state.basic[f.key])));
-  state.items.forEach(it => ITEM_FIELDS.forEach(f => push(`i${it.id}-${f.key}`, checkField(f, it[f.key], it))));
+  state.items.forEach(it => {
+    ITEM_FIELDS.forEach(f => push(`i${it.id}-${f.key}`, checkField(f, it[f.key], it)));
+    // GST check: claiming needs a confirmed tax invoice, and for foreign currency the SGD amount
+    const s = gstState(it);
+    if (s.kind !== 'claimed') return;
+    if (s.foreign) {
+      const g = String(it.sgdGst).trim();
+      push(`i${it.id}-sgdGst`, !g ? 'Enter the GST in SGD as shown on the invoice. If the invoice doesn’t show it in SGD, untick Claim GST.'
+        : isNaN(num(g)) || num(g) <= 0 ? 'Enter an amount using numbers only, e.g. 25.60.' : null);
+    }
+    if (s.unconfirmed) push(`i${it.id}-gstConfirm`, 'Check the receipt shows these details and tick the box, or untick Claim GST.');
+  });
   OFFICER_FIELDS.forEach(f => push(`o-${f.key}`, checkField(f, state.officers[f.key])));
   return errs;
 }
@@ -1429,7 +1811,7 @@ function focusFirstError(errs) {
   }
   const first = $(`[data-field="${errs[0].id}"]`);
   first.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  (first.querySelector('.input') || first.querySelector('button'))?.focus({ preventScroll: true });
+  (first.querySelector('.input') || first.querySelector('input, button'))?.focus({ preventScroll: true });
 }
 // Moving forward checks every step before the target; it stops on the first one with gaps
 function tryGoTo(target) {
@@ -1465,7 +1847,21 @@ function rvCard(num, title, editTarget, body, id) {
 function lineAmounts(it) {
   const a = num(it.amount) || 0, g = isSGD(it) ? (num(it.gst) || 0) : 0;
   return { net: `${it.currency} ${fmt(a)}`, gst: isSGD(it) ? `${it.currency} ${fmt(g)}` : 'n/a', total: `${it.currency} ${fmt(a + g)}`,
-    gstRate: isSGD(it) ? it.taxCode || 'None' : 'n/a' };
+    taxCode: gstState(it).tax.code };
+}
+// One line on the review saying what happens to the GST, so it can be checked before submitting
+function rvGstHtml(it) {
+  const s = gstState(it);
+  const claimed = s.foreign ? num(it.sgdGst) || 0 : num(it.gst) || 0;
+  const [cls, icon, text] =
+    s.kind === 'noGst' ? ['quiet', 'receipt', 'No GST on this receipt.']
+    : s.kind === 'blocked' ? ['blocked', 'lock', `GST not claimed: GST can’t be claimed on ${s.block.reason} (Finance’s rules for ${s.block.source}).`]
+    : s.kind === 'notClaimed' ? ['quiet', 'receipt', s.read && !s.docPass
+        ? `GST not claimed: the receipt isn’t a valid tax invoice (missing ${tiList(s.missing).map(lowerFirst).join(', ')}).`
+        : 'GST not claimed.']
+    : s.unconfirmed ? ['warn', 'alert', 'Claim GST is ticked, but the tax invoice details haven’t been checked.']
+    : ['ok', 'check-circle', `GST of SGD ${fmt(claimed)} claimed. ${s.docPass ? 'Tax invoice details found by AI.' : 'Tax invoice details checked by you.'}`];
+  return `<div class="rv-gst ${cls}">${ico(icon)}<span>${esc(text)}${s.warnings.length ? ` ${esc(s.warnings.join(' '))}` : ''}</span></div>`;
 }
 const codingRows = it => [['Fund centre', it.fund], ['Cost centre', it.cost], ['GL account', it.gl], ['AOR (fund number)', it.aor], ['IO', it.io],
   ['Agency', it.agency], ['Assignment', it.assignment], ['As123', it.as123], ['Location', it.location], ['Project', it.project]];
@@ -1491,10 +1887,11 @@ function rvExpanded(it, i) {
           <div class="amount-row"><span>Total amount</span><b>${esc(m.total)}</b></div>
           <div class="amount-split">
             <div><span>${isSGD(it) ? 'Excl. GST' : 'Amount'}</span><b>${fmt(num(it.amount) || 0)}</b></div>
-            <div><span>GST</span><b>${isSGD(it) ? fmt(num(it.gst) || 0) : 'n/a'}</b></div>
-            <div><span>GST rate</span><b>${esc(m.gstRate)}</b></div>
+            <div><span>${isSGD(it) ? 'GST' : 'GST (SGD)'}</span><b>${isSGD(it) ? fmt(num(it.gst) || 0) : it.claimGst && it.sgdGst ? esc(it.sgdGst) : 'n/a'}</b></div>
+            <div><span>Tax code</span><b>${esc(m.taxCode)}</b></div>
           </div>
         </div>
+        ${rvGstHtml(it)}
         <div class="rv-field"><span class="f-label">Description</span><div class="box desc-box">${orNone(it.description)}</div></div>
         <div class="pair">
           <div class="rv-field"><span class="f-label">Invoice number</span><span class="f-value${it.invNo ? '' : ' empty'}">${orNone(it.invNo)}</span></div>
@@ -1567,22 +1964,28 @@ function renderReviewItems() {
 
 /* ---------- Summary panel ---------- */
 function renderTotals() {
-  let excl = 0, gst = 0;
+  let excl = 0, gst = 0, foreignGst = 0;
   const other = {};
   for (const it of state.items) {
     const a = num(it.amount);
     if (isNaN(a)) continue;
     if (isSGD(it)) { excl += a; gst += num(it.gst) || 0; }
-    else other[it.currency] = (other[it.currency] || 0) + a;
+    else {
+      other[it.currency] = (other[it.currency] || 0) + a;
+      // GST a foreign invoice shows in SGD is already inside its foreign amount, so it's only counted as GST
+      if (it.claimGst) foreignGst += num(it.sgdGst) || 0;
+    }
   }
   $('#sumTotal').textContent = `SGD ${fmt(excl + gst)}`;
   $('#sumExcl').textContent = `SGD ${fmt(excl)}`;
-  $('#sumGst').textContent = `SGD ${fmt(gst)}`;
+  $('#sumGst').textContent = `SGD ${fmt(gst + foreignGst)}`;
+  // GST that Finance claims back: only lines with a checked tax invoice and no Finance rule against it
+  $('#sumGstClaim').textContent = `SGD ${fmt(state.items.reduce((t, it) => t + gstClaimed(it), 0))}`;
   $('#totalPill').textContent = `Total: SGD ${fmt(excl + gst)}`;
   const others = Object.entries(other);
   $('#otherCur').hidden = !others.length;
   $('#otherCur').innerHTML = others.length
-    ? `Not in the SGD total: ${others.map(([c, v]) => `<code>${c} ${fmt(v)}</code>`).join(', ')}. Finance converts ${others.length > 1 ? 'these' : 'this'} to SGD when the claim is processed.`
+    ? `Not in the SGD total: ${others.map(([c, v]) => `<code>${c} ${fmt(v)}</code>`).join(', ')}. Finance converts ${others.length > 1 ? 'these' : 'this'} to SGD when the claim is processed.${foreignGst ? ` Total GST includes <code>SGD ${fmt(foreignGst)}</code> shown in SGD on ${others.length > 1 ? 'these invoices' : 'this invoice'}.` : ''}`
     : '';
   return { sgd: excl + gst, others };
 }
@@ -1626,20 +2029,33 @@ document.addEventListener('input', e => {
   const line = el.closest('[data-item]');
   if (line) {
     const it = state.items.find(x => x.id === +line.dataset.item);
-    it[key] = el.value;
+    it[key] = el.type === 'checkbox' ? el.checked : el.value;
     if (key === 'currency') {
-      // Switching to/from SGD shows or hides GST and the GST rate
-      if (!isSGD(it)) { it.gst = ''; it.taxCode = ''; }
+      // Switching to/from SGD swaps the GST field for the SGD GST check in the panel
+      if (!isSGD(it)) it.gst = ''; else it.sgdGst = '';
+      it.claimGst = false; it.gstConfirm = false;
       renderItems(); $(`#${el.id}`).focus();
     } else renderStrip(it);
+    if (key === 'claimGst' && !it.claimGst) it.gstConfirm = false;
+    // The GST check follows the amounts, the GL account and the GST choices; typing the SGD GST
+    // only updates its warnings on the next redraw, so the caret isn't lost
+    if (['amount', 'gst', 'gl', 'claimGst', 'gstConfirm'].includes(key)) renderGstPanel(it);
     if (key === 'attachment') {
       if (it.id === activeId()) state.viewFile = it.attachment || null;
       renderFiles();
     }
   } else {
     state[el.closest('[data-scope]').dataset.scope][key] = el.value;
+    // Some claim types can never claim GST, so the line items' GST checks change with it
+    if (key === 'claimType') state.items.forEach(renderGstPanel);
   }
   refresh();
+});
+// Leaving the SGD GST field redraws the panel, so its mismatch warning shows
+document.addEventListener('focusout', e => {
+  if (e.target.dataset?.key !== 'sgdGst') return;
+  const it = state.items.find(x => x.id === +e.target.closest('[data-item]')?.dataset.item);
+  if (it) setTimeout(() => renderGstPanel(it));
 });
 
 // Enter in a text field shouldn't submit the whole claim
@@ -1867,6 +2283,89 @@ $('#helpToggle').addEventListener('click', e => {
 document.querySelectorAll('.role').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.role').forEach(x => x.setAttribute('aria-pressed', x === b));
 }));
+
+/* ---------- GST scenarios (prototype only) ----------
+   Draws a sample receipt as an SVG, so each scenario has a real file to preview. What's on it
+   matches the scenario: a normal receipt has no "Tax Invoice" title or GST registration no. */
+function drawReceipt(r) {
+  const plain = !r.title;   // a till receipt looks typed; an invoice looks printed
+  const font = plain ? 'Courier New, monospace' : 'Arial, Helvetica, sans-serif';
+  const W = 520, L = 32, R = W - 32, out = [];
+  let y = 40;
+  const t = (x, s, o = {}) => out.push(`<text x="${x}" y="${y}" font-size="${o.size || 12}"${o.bold ? ' font-weight="700"' : ''}${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.italic ? ' font-style="italic"' : ''} fill="${o.color || '#1e293b'}">${esc(s)}</text>`);
+  const rule = () => out.push(`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#94a3b8"${plain ? ' stroke-dasharray="4 3"' : ''}/>`);
+  const muted = '#475569';
+  if (r.title) { t(W / 2, r.title, { size: 20, bold: true, anchor: 'middle' }); y += 32; }
+  t(L, r.supplier, { size: 15, bold: true }); y += 18;
+  t(L, r.addr, { color: muted }); y += 16;
+  if (r.gstReg) { t(L, `GST Reg No: ${r.gstReg}`, { color: muted }); y += 16; }
+  y += 12;
+  t(L, `${r.title ? 'Invoice no' : 'Receipt no'}: ${r.invNo}`); t(R, `Date: ${r.date}`, { anchor: 'end' }); y += 22;
+  if (r.billTo) {
+    t(L, 'Bill to', { bold: true, size: 11, color: muted }); y += 16;
+    t(L, r.billTo[0]); y += 16;
+    t(L, r.billTo[1], { color: muted }); y += 20;
+  }
+  rule(); y += 20;
+  t(L, 'Description', { bold: true, size: 11, color: muted }); t(R, `Amount (${r.cur})`, { bold: true, size: 11, color: muted, anchor: 'end' }); y += 20;
+  r.lines.forEach(([d, a]) => { t(L, d); t(R, a, { anchor: 'end' }); y += 18; });
+  y += 2; rule(); y += 20;
+  const row = (label, val, o = {}) => { t(L + 220, label, o); t(R, val, { ...o, anchor: 'end' }); y += 19; };
+  if (r.excl) {
+    row('Subtotal (excl. GST)', r.excl);
+    row(r.rate, r.gst);
+    row(`Total (${r.cur})`, r.total, { bold: true, size: 13 });
+  } else {
+    row(`Total (${r.cur})`, r.total, { bold: true, size: 13 });
+    if (r.gstLine) row(r.gstLine[0], r.gstLine[1], { color: muted, size: 11 });
+  }
+  if (r.sgdNote) { y += 8; t(L, r.sgdNote, { bold: true }); y += 18; }
+  if (r.footer) { y += 12; t(W / 2, r.footer, { anchor: 'middle', italic: true, color: muted }); y += 18; }
+  y += 18; t(W / 2, 'Sample · mock document for the ezPay prototype', { anchor: 'middle', size: 10, color: '#94a3b8' }); y += 22;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${y}" viewBox="0 0 ${W} ${y}" font-family="${font}"><rect width="${W}" height="${y}" fill="#fff"/>${out.join('')}</svg>`;
+}
+
+// Replaces the form with a scenario: receipts attached and line items filled as extraction would
+function loadScenario(n) {
+  const sc = SCENARIOS[n];
+  allFiles().forEach(releaseFile);
+  Object.assign(state, blankState());
+  state.items = [];
+  Object.assign(state.basic, { payTo: 'Minato', claimType: sc.claimType, description: `Sample claim: ${sc.title}`,
+    paymentTerms: OPTIONS.paymentTerms[0], paymentMethod: OPTIONS.paymentMethod[0], houseBank: OPTIONS.houseBank[1] });
+  Object.assign(state.officers, { approving: 'Alison Tan', proxyGroup: 'Finance proxies' });
+  for (const key of sc.lines) {
+    const sample = LINE_SAMPLES[key];
+    const file = new File([drawReceipt(sample.receipt)], sample.file, { type: 'image/svg+xml' });
+    const f = { id: `f${fileSeq++}`, ...fileMeta(file), extracted: true };
+    state.files.proof.push(f);
+    const it = { ...newItem(), ...SAMPLE_CODING, ...sample.item, attachment: f.id };
+    state.items.push(it);
+    // Mark what extraction would have filled, except what the requestor changed afterwards
+    for (const k of ['category', 'description', 'currency', 'amount', 'gst', 'invNo', 'invDate']) {
+      if (it[k] && !(sample.edited || []).includes(k)) state.ai.add(`i${it.id}-${k}`);
+    }
+    applyDocCheck(it, { docCheck: sample.docCheck, sgdGst: sample.item.sgdGst });
+  }
+  const first = state.items[0];
+  Object.assign(state.basic, { invNo: first.invNo, invDate: first.invDate });
+  state.ai.add('b-invNo'); state.ai.add('b-invDate');
+  state.openLine = state.activeItem = first.id;
+  state.viewFile = first.attachment;
+  renderAll();
+  goToStep(1, { focus: false });
+  $(`#gst-${first.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  toast(`Loaded “${sc.title}”. Check the GST under the amounts.`);
+}
+$('#scenarioList').innerHTML = SCENARIOS.map((s, n) => `<li><button type="button" class="scenario" data-scenario="${n}">
+  <b>${esc(s.title)}</b><span>${esc(s.desc)}</span></button></li>`).join('');
+$('#scenarioBtn').addEventListener('click', () => $('#scenarioDlg').showModal());
+$('#scenarioList').addEventListener('click', e => {
+  const b = e.target.closest('[data-scenario]');
+  if (!b) return;
+  $('#scenarioDlg').close();
+  loadScenario(+b.dataset.scenario);
+});
 
 /* ---------- Init ---------- */
 renderAiSwitch();

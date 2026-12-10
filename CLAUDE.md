@@ -62,6 +62,14 @@ a living style guide in `index.html`, and `differences.md` (old → new lookup o
     (`state.activeItem`, set by focusing or clicking a line) from a local blob: URL. Since extraction is
     mocked, the filled-in values won't match a real receipt you upload. Sample finance coding templates are in `TEMPLATES`; saved ones
     are added there for the session.
+    GST guidance (design exploration): there's no GST rate field. A GST check under each line item's amounts
+    (`gstPanelHtml`) works out the tax code from three questions: can the expense claim GST (`GST_BLOCKS`, by
+    GL account or claim type, until sub claim types exist), is the receipt a valid tax invoice (the line's
+    `docCheck` from extraction, against `TI_FULL` / `TI_SIMPLIFIED`; the requestor confirms when the AI didn't
+    find everything), and does the GST match the invoice. `TAX_CODES` holds the codes (P4 / N4 / P0, to confirm
+    with Finance). Foreign currency lines claim the GST shown in SGD on the invoice (`sgdGst`), never a converted
+    amount. The dashed "GST scenarios" button (prototype only) loads a sample claim from `SCENARIOS`, built
+    from `LINE_SAMPLES`; their receipts are SVGs drawn by `drawReceipt()`, so what's on each receipt matches its case.
 - The UI renders from a `state` object; after changing state, call the matching `render*()` function.
 - Icons are inline SVG `<symbol>`s in the sprite at the top of `<body>`. They are stand-ins for the
   Figma icon assets, so match the Figma icon when replacing one.
